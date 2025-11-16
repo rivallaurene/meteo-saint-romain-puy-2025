@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Météo — Saint-Romain-le-Puy</title>
+  <meta name="description" content="Prévisions météo pour Saint-Romain-le-Puy (42) — Projet Webpack / Axios" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Loader animé -->
+  <div id="page-loader" class="page-loader">
+    <div class="loader-spinner"></div>
+    <p>Chargement des prévisions...</p>
+  </div>
+
+  <!-- Particules météo (pluie/neige) -->
+  <div id="weather-particles" class="weather-particles"></div>
+
+  <main>
+    <header class="dashboard-header">
+      <div class="left">
+        <div id="logo-placeholder"></div>
+        <div class="title-block">
+          <h1>Météo — Saint-Romain-le-Puy</h1>
+          <div class="date-time">
+            <span id="current-date">—</span>
+            <span id="current-time">—:—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="weather-score-wrapper">
+          <div class="weather-score" id="weather-score">Indice météo: —</div>
+          <div class="score-bar">
+            <div class="score-fill" id="score-fill"></div>
+          </div>
+        </div>
+        <div class="mood-block">
+          <label>Mon humeur</label>
+          <div class="mood-options" id="mood-options"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Météo actuelle -->
+    <section id="current" class="section-current" aria-live="polite">
+      <div class="current-card">
+        <div class="skeleton skeleton-current"></div>
+      </div>
+    </section>
+
+    <!-- Dashboard mini (sunrise/sunset + small chart) -->
+    <section id="dashboard" class="dashboard-panel">
+      <div id="sun-info" class="panel-item">
+        <div class="skeleton skeleton-panel"></div>
+      </div>
+      <div id="mini-chart" class="panel-item chart-container">
+        <div class="skeleton skeleton-panel"></div>
+      </div>
+      <div id="comfort" class="panel-item">
+        <div class="skeleton skeleton-panel"></div>
+      </div>
+    </section>
+
+    <!-- Prévisions pour aujourd'hui (7 entrées toutes les 2h) -->
+    <section id="hourly" aria-live="polite">
+      <h2>
+        <span class="section-icon">🕐</span>
+        Aujourd'hui — prochaines heures
+      </h2>
+      <div class="hourly-container">
+        <!-- Skeletons au chargement -->
+        <div class="hourly-card skeleton-card">
+          <div class="skeleton skeleton-text"></div>
+        </div>
+        <div class="hourly-card skeleton-card">
+          <div class="skeleton skeleton-text"></div>
+        </div>
+        <div class="hourly-card skeleton-card">
+          <div class="skeleton skeleton-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prévisions 7 jours -->
+    <section id="daily" aria-live="polite">
+      <h2>
+        <span class="section-icon">📅</span>
+        Prévisions — 7 jours
+      </h2>
+      <div class="daily-container"></div>
+    </section>
+
+    <!-- Données supplémentaires -->
+    <section id="extra" aria-live="polite">
+      <h2>
+        <span class="section-icon">📊</span>
+        Informations détaillées
+      </h2>
+      <div class="extra-container"></div>
+    </section>
+
+    <!-- Message d'erreur (caché par défaut) -->
+    <div id="error-message" class="error-message hidden">
+      <div class="error-content">
+        <span class="error-icon">⚠️</span>
+        <p class="error-text">Impossible de charger les données météo</p>
+        <button id="retry-button" class="retry-button">Réessayer</button>
+      </div>
+    </div>
+
+    <footer>
+      <small>Source : Open-Meteo · Réalisé par Laurène Girodon — Bachelor Communication & Digital Design</small>
+    </footer>
+  </main>
+
+  <!-- Le bundle Webpack injecte le JS -->
+</body>
+</html>
